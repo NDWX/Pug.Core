@@ -60,7 +60,7 @@ jobs:
         uses: NuGet/login@v1
         id: nuget-login
         with:
-          user: ${{ secrets.NUGET_USER }} # nuget.org profile name of the policy owner, not an email address
+          user: ${{ vars.NUGET_USER }} # repository variable: nuget.org profile name of the policy owner, not an email address
 
       - name: Publish Core NuGet package to NuGet.org
         run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
