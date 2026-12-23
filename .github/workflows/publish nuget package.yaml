@@ -15,6 +15,11 @@ jobs:
   build:
     name: Build Projects
     runs-on: ubuntu-latest
+    # Setting permissions at the job level replaces the defaults, so every scope the job still uses is listed.
+    permissions:
+      contents: read  # actions/checkout
+      packages: read  # setup-dotnet authenticates to the GitHub Packages feed with GITHUB_TOKEN
+      id-token: write # lets NuGet/login request a GitHub OIDC token for nuget.org trusted publishing
     steps:
       - uses: actions/checkout@v4
 
@@ -48,8 +53,17 @@ jobs:
       - name: Pack Core project
         run: dotnet pack --output ${{env.PackagesBaseFolder}} --nologo --configuration ${{env.BuildConfiguration}} ${{env.CoreProject}}
 
+      # Trusted publishing: exchange the job's GitHub OIDC token for a nuget.org API key that expires after one hour,
+      # so no long-lived key is stored in the repository. This step sits immediately before the push to keep the key
+      # fresh. It only works while nuget.org has a trusted publishing policy for this repository and this workflow file.
+      - name: NuGet login (OIDC to temporary API key)
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: ${{ secrets.NUGET_USER }} # nuget.org profile name of the policy owner, not an email address
+
       - name: Publish Core NuGet package to NuGet.org
-        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{secrets.NUGET_APIKEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Clear packages folder
         run: rm packages/*.nupkg
