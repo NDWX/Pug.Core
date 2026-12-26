@@ -3,23 +3,23 @@ using System;
 namespace Pug.Lang
 {
 	[Obsolete( "Use Failure instead" )]
-	public record PossibleErrors<T0> : OneOf<T0, UnexpectedError>
+	public record PossibleErrors<T0> : OneOf<T0, Pug.UnexpectedError>
 	{
 		public PossibleErrors( T0 _ ) : base( _ )
 		{
 		}
 
-		public PossibleErrors( UnexpectedError _ ) : base( _ )
+		public PossibleErrors( Pug.UnexpectedError _ ) : base( _ )
 		{
 		}
 
 		public static implicit operator PossibleErrors<T0>( T0 _ ) => new ( _ );
 
-		public static implicit operator PossibleErrors<T0>( UnexpectedError _ ) => new ( _ );
+		public static implicit operator PossibleErrors<T0>( Pug.UnexpectedError _ ) => new ( _ );
 	}
 
 	[Obsolete( "Use Failure instead" )]
-	public record PossibleErrors<T0, T1> : OneOf<T0, T1, UnexpectedError>
+	public record PossibleErrors<T0, T1> : OneOf<T0, T1, Pug.UnexpectedError>
 	{
 		public PossibleErrors( T0 _ ) : base( _ )
 		{
@@ -29,7 +29,7 @@ namespace Pug.Lang
 		{
 		}
 
-		public PossibleErrors( UnexpectedError _ ) : base( _ )
+		public PossibleErrors( Pug.UnexpectedError _ ) : base( _ )
 		{
 		}
 
@@ -37,11 +37,11 @@ namespace Pug.Lang
 
 		public static implicit operator PossibleErrors<T0, T1>( T1 _ ) => new ( _ );
 
-		public static implicit operator PossibleErrors<T0, T1>( UnexpectedError _ ) => new ( _ );
+		public static implicit operator PossibleErrors<T0, T1>( Pug.UnexpectedError _ ) => new ( _ );
 	}
 
 	[Obsolete( "Use Failure instead" )]
-	public record PossibleErrors<T0, T1, T2> : OneOf<T0, T1, T2, UnexpectedError>
+	public record PossibleErrors<T0, T1, T2> : OneOf<T0, T1, T2, Pug.UnexpectedError>
 	{
 		public PossibleErrors( T0 _ ) : base( _ )
 		{
@@ -55,7 +55,7 @@ namespace Pug.Lang
 		{
 		}
 
-		public PossibleErrors( UnexpectedError _ ) : base( _ )
+		public PossibleErrors( Pug.UnexpectedError _ ) : base( _ )
 		{
 		}
 
@@ -65,11 +65,11 @@ namespace Pug.Lang
 
 		public static implicit operator PossibleErrors<T0, T1, T2>( T2 _ ) => new ( _ );
 
-		public static implicit operator PossibleErrors<T0, T1, T2>( UnexpectedError _ ) => new ( _ );
+		public static implicit operator PossibleErrors<T0, T1, T2>( Pug.UnexpectedError _ ) => new ( _ );
 	}
 
 	[Obsolete( "Use Failure instead" )]
-	public record PossibleErrors<T0, T1, T2, T3> : OneOf<T0, T1, T2, T3, UnexpectedError>
+	public record PossibleErrors<T0, T1, T2, T3> : OneOf<T0, T1, T2, T3, Pug.UnexpectedError>
 	{
 		public PossibleErrors( T0 _ ) : base( _ )
 		{
@@ -87,7 +87,7 @@ namespace Pug.Lang
 		{
 		}
 
-		public PossibleErrors( UnexpectedError _ ) : base( _ )
+		public PossibleErrors( Pug.UnexpectedError _ ) : base( _ )
 		{
 		}
 
@@ -99,11 +99,11 @@ namespace Pug.Lang
 
 		public static implicit operator PossibleErrors<T0, T1, T2, T3>( T3 _ ) => new ( _ );
 
-		public static implicit operator PossibleErrors<T0, T1, T2, T3>( UnexpectedError _ ) => new ( _ );
+		public static implicit operator PossibleErrors<T0, T1, T2, T3>( Pug.UnexpectedError _ ) => new ( _ );
 	}
 
 	[Obsolete( "Use Failure instead" )]
-	public record PossibleErrors<T0, T1, T2, T3, T4> : OneOf<T0, T1, T2, T3, T4, UnexpectedError>
+	public record PossibleErrors<T0, T1, T2, T3, T4> : OneOf<T0, T1, T2, T3, T4, Pug.UnexpectedError>
 	{
 		public PossibleErrors( T0 _ ) : base( _ )
 		{
@@ -125,7 +125,7 @@ namespace Pug.Lang
 		{
 		}
 
-		public PossibleErrors( UnexpectedError _ ) : base( _ )
+		public PossibleErrors( Pug.UnexpectedError _ ) : base( _ )
 		{
 		}
 
@@ -137,6 +137,6 @@ namespace Pug.Lang
 
 		public static implicit operator PossibleErrors<T0, T1, T2, T3, T4>( T3 _ ) => new ( _ );
 
-		public static implicit operator PossibleErrors<T0, T1, T2, T3, T4>( UnexpectedError _ ) => new ( _ );
+		public static implicit operator PossibleErrors<T0, T1, T2, T3, T4>( Pug.UnexpectedError _ ) => new ( _ );
 	}
 }

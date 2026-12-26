@@ -5,12 +5,12 @@
     <LangVersion>12</LangVersion>
     <AssemblyTitle>Pug.Core</AssemblyTitle>
     <AssemblyName>Pug.Core</AssemblyName>
-    <Version>2.1.1.0</Version>
-    <FileVersion>2.1.1.0</FileVersion>
-    <AssemblyVersion>2.1.1.0</AssemblyVersion>
+    <Version>2.1.2.0</Version>
+    <FileVersion>2.1.2.0</FileVersion>
+    <AssemblyVersion>2.1.2.0</AssemblyVersion>
     <Description>Pug Core Library</Description>
     <NeutralLanguage>en-US</NeutralLanguage>
-    <PackageVersion>2.1.1</PackageVersion>
+    <PackageVersion>2.1.2</PackageVersion>
     <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
     <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
     <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
@@ -21,7 +21,7 @@
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/NDWX/Pug.Core.git</RepositoryUrl>
     <PackageTags>Pug Core Library</PackageTags>
-    <PackageReleaseNotes>Restored DictionaryExtensions.ReadOnly, marked obsolete, for compatibility with 2.0.x callers.</PackageReleaseNotes>
+    <PackageReleaseNotes>Restored Pug.Lang.UnexpectedError and its Pug.Lang.ErrorBase base record, both marked obsolete, for compatibility with 2.0.x callers.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
